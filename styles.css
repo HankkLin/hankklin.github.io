@@ -13,7 +13,7 @@ body{margin:0;background:var(--void);color:var(--ink);font:400 16px/26px var(--f
 a{color:var(--green-text);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;font-weight:500}
 a:hover{color:var(--on-green);background:var(--green);text-decoration:none}
 a:focus-visible,button:focus-visible,summary:focus-visible{outline:var(--focus-width) solid var(--green-text);outline-offset:3px}
-.skip-link{position:absolute;top:-80px;left:var(--space-3);z-index:10;padding:var(--space-3) var(--space-4);background:var(--green);color:var(--on-green);font:800 14px/20px var(--font-heavy);text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
+.skip-link{position:absolute;top:-80px;left:var(--space-3);z-index:10;display:inline-flex;align-items:center;min-height:var(--tap-target);padding:var(--space-3) var(--space-4);background:var(--green);color:var(--on-green);font:800 14px/20px var(--font-heavy);text-transform:uppercase;letter-spacing:.06em;text-decoration:none}
 .skip-link:focus{top:var(--space-3)}
 
 /* ---------- Type ---------- */
@@ -45,7 +45,7 @@ button{font:inherit}
 /* ---------- Nav ---------- */
 .site-header{background:var(--surface);border-bottom:1px solid var(--line);border-top:3px solid var(--purple)}
 .header-inner{min-height:64px;display:flex;align-items:stretch;justify-content:space-between;gap:var(--space-5)}
-.site-name{display:flex;align-items:center;gap:var(--space-3);font-family:var(--font-display);font-stretch:62.5%;font-variation-settings:"wdth" 62.5;font-size:30px;line-height:30px;font-weight:900;color:var(--ink);text-decoration:none;text-transform:uppercase;white-space:nowrap}
+.site-name{display:flex;align-items:center;min-height:var(--tap-target);gap:var(--space-3);font-family:var(--font-display);font-stretch:62.5%;font-variation-settings:"wdth" 62.5;font-size:30px;line-height:30px;font-weight:900;color:var(--ink);text-decoration:none;text-transform:uppercase;white-space:nowrap}
 .site-name small{font:500 11px/14px var(--font-mono);color:var(--ink-muted);letter-spacing:.14em}
 .site-name:hover{background:none;color:var(--ink)}
 nav{display:flex;align-items:stretch;flex-wrap:wrap}
@@ -69,7 +69,8 @@ nav a:hover{color:var(--ink);background:var(--surface-raised)}
 .profile-subtitle{font:500 20px/30px var(--font-sans);max-width:56ch;margin:0 0 var(--space-4)}
 .bio{max-width:var(--measure);margin:0 0 var(--space-6);color:var(--ink)}
 .hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-5)}
-.contact-list{list-style:none;padding:0;margin:0;display:flex;gap:var(--space-2) var(--space-5);flex-wrap:wrap;font:500 13px/20px var(--font-mono);letter-spacing:.06em}
+.contact-list{list-style:none;padding:0;margin:0;display:flex;gap:0 var(--space-5);flex-wrap:wrap;font:500 13px/20px var(--font-mono);letter-spacing:.06em}
+.contact-list a,.footer-inner a{display:inline-flex;align-items:center;min-height:var(--tap-target)}
 
 /* ---------- Sections ---------- */
 .section{display:grid;grid-template-columns:240px 1fr;gap:var(--space-6);border-top:1px solid var(--line);padding:var(--space-8) 0 var(--space-7);scroll-margin-top:var(--space-4)}
@@ -92,7 +93,9 @@ nav a:hover{color:var(--ink);background:var(--surface-raised)}
 .entry:last-child{border-bottom:0;margin-bottom:0}
 .entry-head{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--space-4)}
 .entry h3,.education-entry h3{font:800 22px/28px var(--font-heavy);margin:0 0 var(--space-1)}
-.entry h3 a{font-weight:500;text-decoration:none;padding:0 4px;margin-left:4px}
+.entry h3 a{position:relative;font-weight:500;text-decoration:none;padding:0 4px;margin-left:4px}
+/* Grows the tap area of the small arrow link without changing the heading's line height. */
+.entry h3 a::after{content:"";position:absolute;top:50%;left:50%;width:var(--tap-target);height:var(--tap-target);transform:translate(-50%,-50%)}
 .institution{font:500 13px/20px var(--font-mono);color:var(--ink-muted);margin:0 0 var(--space-3)}
 .entry time,.education-entry time{white-space:nowrap;font:500 13px/20px var(--font-mono);color:var(--ink-muted);margin-top:4px}
 .entry p{margin:0;max-width:var(--measure)}
@@ -102,7 +105,7 @@ nav a:hover{color:var(--ink);background:var(--surface-raised)}
 .entry .overline{margin:0 0 var(--space-2)}
 .featured-story{padding-bottom:var(--space-7);margin-bottom:var(--space-7);scroll-margin-top:var(--space-5)}
 .featured-story h3{font-size:28px;line-height:34px}
-.source-link{white-space:nowrap;font:800 13px/20px var(--font-heavy);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;padding:var(--space-3) 0;text-decoration:none}
+.source-link{display:inline-flex;align-items:center;min-height:var(--tap-target);white-space:nowrap;font:800 13px/20px var(--font-heavy);letter-spacing:.08em;text-transform:uppercase;margin-top:4px;padding:var(--space-3) 0;text-decoration:none}
 .source-link:hover{padding-left:var(--space-2);padding-right:var(--space-2)}
 .project .story-lead{font:500 20px/30px var(--font-sans);max-width:56ch;margin:var(--space-4) 0 var(--space-3);color:var(--ink)}
 .project h4{font:800 13px/20px var(--font-heavy);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin:var(--space-6) 0 var(--space-2)}
@@ -166,6 +169,9 @@ nav a:hover{color:var(--ink);background:var(--surface-raised)}
 .footer-inner{padding:var(--space-5) 0;display:flex;gap:var(--space-3) var(--space-5);flex-wrap:wrap;align-items:center;font:500 13px/20px var(--font-mono)}
 .footer-inner span{font-family:var(--font-display);font-stretch:62.5%;font-variation-settings:"wdth" 62.5;font-size:22px;line-height:24px;font-weight:900;text-transform:uppercase;margin-right:auto}
 .back-to-top{position:fixed;right:var(--space-5);bottom:var(--space-5);z-index:4;min-width:72px;padding:var(--space-2) var(--space-4);background:var(--surface);font-size:13px}
+/* With JS, back-to-top.js shows the button only while scrolling back up. Without JS it stays visible. */
+.js .back-to-top{visibility:hidden;opacity:0;transition:opacity .12s ease,visibility .12s}
+.js .back-to-top.is-visible{visibility:visible;opacity:1}
 
 /* ---------- Responsive ---------- */
 @media(max-width:900px){
@@ -174,12 +180,12 @@ nav a:hover{color:var(--ink);background:var(--surface-raised)}
 }
 @media(max-width:730px){
   .page{width:min(100% - 2 * var(--space-4),var(--container))}
-  .header-inner{flex-direction:column;align-items:flex-start;gap:0;padding-top:var(--space-3)}
+  .header-inner{flex-direction:column;align-items:flex-start;gap:0}
   .header-tools{width:100%;justify-content:space-between;flex-wrap:wrap}
   nav{gap:0 var(--space-5)}
   nav a{padding:0}
   .header-inner{position:relative}
-  .theme-toggle{position:absolute;top:var(--space-2);right:0;margin-left:0;border-left:0;padding:0 0 0 var(--space-3)}
+  .theme-toggle{position:absolute;top:0;right:0;margin-left:0;border-left:0;padding:0 0 0 var(--space-3)}
   .profile{grid-template-columns:1fr;gap:var(--space-6);padding:var(--space-8) 0 var(--space-7)}
   .headshot-frame,.headshot{width:140px}
   .headshot{height:172px}
@@ -189,7 +195,6 @@ nav a:hover{color:var(--ink);background:var(--surface-raised)}
   .featured-story h3{font-size:24px;line-height:30px}
   .entry-head{display:block}
   .entry time,.education-entry time{display:block;margin-bottom:var(--space-2)}
-  .source-link{display:inline-flex}
   .interactive-demo{padding:var(--space-4)}
   .demo-output{grid-template-columns:1fr}
   .demo-stats{grid-template-columns:1fr}
@@ -198,6 +203,6 @@ nav a:hover{color:var(--ink);background:var(--surface-raised)}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.demo-controls button,.story-index a{transition:none}
+  .btn,.demo-controls button,.story-index a,.js .back-to-top{transition:none}
   .btn:active,.demo-controls button:active,.story-index a:hover{transform:none}
 }

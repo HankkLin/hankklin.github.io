@@ -19,6 +19,8 @@ All visual work on this site follows **Signal**, Hank's design system.
 - `tokens.css` — generated design tokens (do not edit)
 - `styles.css` — page and component styles
 - `demo.js` — ClimbStream recovery-model demo (progressive enhancement; page works without JS)
+- `theme.js` — Day/Night switch
+- `back-to-top.js` — shows the floating Top button only while scrolling back up
 - `headshot.jpg`
 - `design/` — design tokens and generator (`node design/build-tokens.mjs`)
 - `DESIGN.md` — Signal rules for this repo
