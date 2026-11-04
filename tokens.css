@@ -1,0 +1,105 @@
+/* Hank Lin — Signal — generated from design/tokens.json by design/build-tokens.mjs. Do not edit by hand. */
+:root {
+  color-scheme: dark;
+  /* color: night (default) */
+  --void: #0a0910;
+  --surface: #14121c;
+  --surface-raised: #1d1a28;
+  --ink: #f4f1e8;
+  --ink-muted: #a8a2b8;
+  --purple: #7a3cf0;
+  --on-purple: #f4f1e8;
+  --purple-text: #b08cff;
+  --green: #9dff2e;
+  --green-hover: #c2ff7a;
+  --on-green: #0a0910;
+  --green-text: var(--green);
+  --green-edge: var(--green);
+  --orange: #ff7417;
+  --orange-text: var(--orange);
+  --red: #ff4b5c;
+  --line: #2e2a3d;
+  --line-strong: #6f6885;
+  --disabled-bg: #2a2636;
+  --disabled-fg: #7d778c;
+  --danger: var(--red);
+  /* type families */
+  --font-display: "Noto Serif", "Noto Serif TC", Georgia, serif;
+  --font-heavy: Archivo, "Noto Sans TC", system-ui, sans-serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans TC", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", "Noto Sans TC", ui-monospace, monospace;
+  /* spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  /* radius */
+  --radius-0: 0px;
+  --radius-cut: 14px;
+  --radius-pill: 999px;
+  /* shadow */
+  --shadow-0: none;
+  --shadow-offset: 6px 6px 0 0 #7a3cf0;
+  --glow-green: 0 0 0 1px #9dff2e, 0 0 24px rgba(157,255,46,0.45);
+  /* size */
+  --measure: 68ch;
+  --container: 1200px;
+  --tap-target: 48px;
+  --focus-width: 3px;
+  --stripe: 12px;
+}
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme="night"]) {
+    color-scheme: light;
+    --void: #f5f2ea;
+    --surface: #ffffff;
+    --surface-raised: #ece7f4;
+    --ink: #16131f;
+    --ink-muted: #5a536c;
+    --purple: #7a3cf0;
+    --on-purple: #ffffff;
+    --purple-text: #5a22c8;
+    --green: #9dff2e;
+    --green-hover: #c2ff7a;
+    --on-green: #16131f;
+    --green-text: #2a6b00;
+    --green-edge: #16131f;
+    --orange: #ff7417;
+    --orange-text: #a84300;
+    --red: #c4122f;
+    --line: #ddd7e6;
+    --line-strong: #7d7591;
+    --disabled-bg: #e4dfec;
+    --disabled-fg: #6e6782;
+    --danger: var(--red);
+  }
+}
+:root[data-theme="day"] {
+  color-scheme: light;
+  --void: #f5f2ea;
+  --surface: #ffffff;
+  --surface-raised: #ece7f4;
+  --ink: #16131f;
+  --ink-muted: #5a536c;
+  --purple: #7a3cf0;
+  --on-purple: #ffffff;
+  --purple-text: #5a22c8;
+  --green: #9dff2e;
+  --green-hover: #c2ff7a;
+  --on-green: #16131f;
+  --green-text: #2a6b00;
+  --green-edge: #16131f;
+  --orange: #ff7417;
+  --orange-text: #a84300;
+  --red: #c4122f;
+  --line: #ddd7e6;
+  --line-strong: #7d7591;
+  --disabled-bg: #e4dfec;
+  --disabled-fg: #6e6782;
+  --danger: var(--red);
+}

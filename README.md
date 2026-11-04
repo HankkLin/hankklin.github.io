@@ -1,6 +1,10 @@
 # Han (Hank) Lin — portfolio
 
-Static GitHub Pages site for [HankkLin](https://github.com/HankkLin). The site is dependency-free: `index.html`, `styles.css`, `demo.js`, and `headshot.jpg` are published from the repository root.
+Static GitHub Pages site for [HankkLin](https://github.com/HankkLin). The site is dependency-free: `index.html`, `tokens.css`, `styles.css`, `demo.js`, and `headshot.jpg` are published from the repository root.
+
+## Design
+
+The site uses Hank's **Signal** design system. See [`DESIGN.md`](DESIGN.md) for the rules and how tokens flow from `design/tokens.json` into `tokens.css`.
 
 ## Content and evidence
 

@@ -5,36 +5,51 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Han (Hank) Lin — software engineer and Cornell Tech M.S. student. Project stories, engineering decisions, and demos across systems, applications, and AI.">
   <title>Han (Hank) Lin | Software Engineer</title>
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="#0a0910">
+  <script>try{var t=localStorage.getItem('signal-theme');if(t==='day'||t==='night')document.documentElement.dataset.theme=t}catch(e){}</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif:wdth,wght@62.5..100,700..900&family=Noto+Serif+TC:wght@700;900&display=swap">
+  <link rel="stylesheet" href="tokens.css">
   <link rel="stylesheet" href="styles.css">
   <script src="demo.js" defer></script>
+  <script src="theme.js" defer></script>
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to content</a>
+  <div class="stripe" aria-hidden="true"></div>
   <header class="site-header"><div class="page header-inner">
-    <a class="site-name" href="#top">Han (Hank) Lin</a>
-    <nav aria-label="Sections"><a href="#projects">Project stories</a><a href="#experience">Experience</a><a href="#fundamentals">Fundamentals</a><a href="#education">Education</a></nav>
+    <a class="site-name" href="#top">Hank Lin <small>TPE → NYC</small></a>
+    <div class="header-tools">
+      <nav aria-label="Sections"><a href="#projects">Project stories</a><a href="#experience">Experience</a><a href="#fundamentals">Fundamentals</a><a href="#education">Education</a></nav>
+      <button class="theme-toggle" type="button" aria-label="Switch theme" hidden><svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/></svg><svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg><span class="theme-toggle-label">Theme</span></button>
+    </div>
   </div></header>
-  <main class="page" id="main">
-    <section class="profile" aria-labelledby="name">
-      <img class="headshot" src="headshot.jpg" alt="Headshot of Han (Hank) Lin" width="900" height="1106">
+  <main id="main">
+    <div class="hero grid-bg"><section class="page profile" aria-labelledby="name">
+      <div class="headshot-frame"><img class="headshot" src="headshot.jpg" alt="Headshot of Han (Hank) Lin" width="900" height="1106"></div>
       <div class="profile-copy">
-        <p class="overline">Software engineer · New York, NY</p>
+        <p class="eyebrow"><span class="num">FILE 00</span> // Software engineer · New York, NY</p>
         <h1 id="name">Han (Hank) Lin</h1>
         <p class="profile-subtitle">M.S. student at Cornell Tech · University of Virginia computer science graduate</p>
         <p class="bio">I build systems, full-stack applications, and machine learning projects. I like understanding how a system works, where it can fail, and how to check that it does what I expect. Below, I explain the problems I worked on, the choices I made, and how to try the demos.</p>
-        <a class="story-link" href="#projects">Explore the projects and try a demo →</a>
-        <ul class="contact-list" aria-label="Contact and profiles"><li><a href="mailto:hl2658@cornell.edu">hl2658@cornell.edu</a></li><li><a href="https://github.com/HankkLin">GitHub</a></li><li><a href="https://www.linkedin.com/in/hanlin888">LinkedIn</a></li></ul>
+        <div class="hero-actions">
+          <a class="btn btn--primary" href="#projects">Explore the projects →</a>
+          <ul class="contact-list" aria-label="Contact and profiles"><li><a href="mailto:hl2658@cornell.edu">hl2658@cornell.edu</a></li><li><a href="https://github.com/HankkLin">GitHub</a></li><li><a href="https://www.linkedin.com/in/hanlin888">LinkedIn</a></li></ul>
+        </div>
       </div>
-    </section>
+    </section></div>
+    <div class="page">
 
     <section class="section" id="projects" aria-labelledby="projects-title">
-      <div class="section-label"><h2 id="projects-title">Project stories</h2><p>Questions, decisions, and working demos</p></div>
+      <div class="section-label"><p class="eyebrow"><span class="num">FILE 01</span> // projects <span class="zh" lang="zh-Hant">作品</span></p><h2 id="projects-title">Project stories</h2><p>Questions, decisions, and working demos</p></div>
       <div class="section-body">
         <p class="section-intro">Each demo shows a choice in the implementation. I go into detail on three projects, then share shorter notes from research and coursework.</p>
-        <div class="story-index" aria-label="Featured project stories"><a href="#climbstream">01 · Recovering an event stream</a><a href="#token-optimizer">02 · Measuring useful compression</a><a href="#go-desktop">03 · Making a board game trustworthy</a></div>
+        <div class="story-index" aria-label="Featured project stories"><a href="#climbstream"><span class="num">01 / SYSTEMS</span>Recovering an event stream<span class="cta">Read story ↓</span></a><a href="#token-optimizer"><span class="num">02 / DEVELOPER TOOLS</span>Measuring useful compression<span class="cta">Read story ↓</span></a><a href="#go-desktop"><span class="num">03 / DESKTOP APPS</span>Making a board game trustworthy<span class="cta">Read story ↓</span></a></div>
 
         <article class="entry project featured-story" id="climbstream">
-          <div class="entry-head"><div><p class="overline">01 / Systems</p><h3>ClimbStream</h3><p class="institution">C++20 · CMake · GoogleTest · 2026</p></div><a class="source-link" href="https://github.com/HankkLin/ClimbStream">Source &amp; setup ↗</a></div>
+          <div class="entry-head"><div><p class="overline"><span class="num">01</span> / Systems</p><h3>ClimbStream</h3><p class="institution">C++20 · CMake · GoogleTest · 2026</p></div><a class="source-link" href="https://github.com/HankkLin/ClimbStream">Source &amp; setup ↗</a></div>
           <p class="story-lead">I used climbing events to make stream recovery easier to understand.</p>
           <p>A session starts, an attempt begins, and the climber either sends the route or fails the attempt. Those events need to stay in order. I built ClimbStream so I could inspect how they are stored, what a consumer has processed, and what happens when it restarts or replays old events.</p>
           <h4>Starting with one node</h4>
@@ -68,7 +83,7 @@ ctest --test-dir build --output-on-failure</code></pre>
         </article>
 
         <article class="entry project featured-story" id="token-optimizer">
-          <div class="entry-head"><div><p class="overline">02 / Developer tools</p><h3>TC Token Optimizer</h3><p class="institution">JavaScript · OpenCC · Claude Code hooks and CLI · 2026</p></div><a class="source-link" href="https://github.com/HankkLin/Chinese_simplifier">Source &amp; setup ↗</a></div>
+          <div class="entry-head"><div><p class="overline"><span class="num">02</span> / Developer tools</p><h3>TC Token Optimizer</h3><p class="institution">JavaScript · OpenCC · Claude Code hooks and CLI · 2026</p></div><a class="source-link" href="https://github.com/HankkLin/Chinese_simplifier">Source &amp; setup ↗</a></div>
           <p class="story-lead">I wanted to reduce token use without losing the task's instructions.</p>
           <p>TC Token Optimizer looks at the token overhead of Traditional Chinese in coding-agent workflows. Shortening the text only helps if the agent still has the references and instructions it needs to do the work.</p>
           <h4>Rewriting the prompt before it reaches the agent</h4>
@@ -88,7 +103,7 @@ npm run measure:tokens</code></pre>
         </article>
 
         <article class="entry project featured-story" id="go-desktop">
-          <div class="entry-head"><div><p class="overline">03 / Desktop applications</p><h3>Go Desktop</h3><p class="institution">C# · .NET 9 · Avalonia · KataGo · 2026</p></div><a class="source-link" href="https://github.com/HankkLin/GoPractice">Source &amp; setup ↗</a></div>
+          <div class="entry-head"><div><p class="overline"><span class="num">03</span> / Desktop applications</p><h3>Go Desktop</h3><p class="institution">C# · .NET 9 · Avalonia · KataGo · 2026</p></div><a class="source-link" href="https://github.com/HankkLin/GoPractice">Source &amp; setup ↗</a></div>
           <p class="story-lead">The app needs to handle a legal game before the AI opponent matters.</p>
           <p>For Go Desktop, that means keeping the board correct through captures, illegal moves, passes, and scoring. I also wanted it to be playable before the user sets up an external AI engine.</p>
           <h4>Keeping the rules local</h4>
@@ -119,7 +134,7 @@ java -jar Apportionment.jar example.csv 435 --huntington</code></pre><p>Compare 
     </section>
 
     <section class="section" id="experience" aria-labelledby="experience-title">
-      <div class="section-label"><h2 id="experience-title">Experience</h2><p>Professional and teaching work</p></div>
+      <div class="section-label"><p class="eyebrow"><span class="num">FILE 02</span> // experience <span class="zh" lang="zh-Hant">經歷</span></p><h2 id="experience-title">Experience</h2><p>Professional and teaching work</p></div>
       <div class="section-body">
         <article class="entry"><div class="entry-head"><div><h3>Deputy Engineer, Vision Business Unit</h3><p class="institution">SOLOMON Technology Corporation · Taipei, Taiwan</p></div><time>May–Dec 2025</time></div>
           <p>Preparing a sales report took roughly two hours. To automate that workflow, the app needed to look up internal information, produce a valid submission, and recover when a model failed.</p>
@@ -140,24 +155,25 @@ java -jar Apportionment.jar example.csv 435 --huntington</code></pre><p>Compare 
       </div>
     </section>
 
-    <section class="section" id="fundamentals" aria-labelledby="fundamentals-title"><div class="section-label"><h2 id="fundamentals-title">Fundamentals</h2><p>Practice and application</p></div><div class="section-body prose">
+    <section class="section" id="fundamentals" aria-labelledby="fundamentals-title"><div class="section-label"><p class="eyebrow"><span class="num">FILE 03</span> // fundamentals <span class="zh" lang="zh-Hant">基礎</span></p><h2 id="fundamentals-title">Fundamentals</h2><p>Practice and application</p></div><div class="section-body prose">
       <p><strong>Algorithms and data structures.</strong> I practice problem solving on LeetCode and apply the same edge-case reasoning to Go board state, route queries, and apportionment algorithms. My UVA coursework included Data Structures &amp; Algorithms and Software Development Essentials.</p>
       <p><strong>System design.</strong> ClimbStream makes partitioning, ordering, offset ownership, replay, and failure semantics explicit. At MSI, database migration and company authentication were part of a working deployment; at SOLOMON, I designed retrieval and fallback paths around workflow constraints.</p>
       <p><strong>Testing and measurement.</strong> I use automated tests and evaluation: GoogleTest in ClimbStream, audited token fixtures in TC Token Optimizer, and model metrics in the ML projects.</p>
     </div></section>
 
-    <section class="section" id="education" aria-labelledby="education-title"><div class="section-label"><h2 id="education-title">Education</h2></div><div class="section-body">
+    <section class="section" id="education" aria-labelledby="education-title"><div class="section-label"><p class="eyebrow"><span class="num">FILE 04</span> // education <span class="zh" lang="zh-Hant">學歷</span></p><h2 id="education-title">Education</h2></div><div class="section-body">
       <div class="entry-head education-entry"><div><h3>Cornell Tech</h3><p>Jacobs Technion-Cornell Dual M.S. in Information Systems, Connective Media</p></div><time>2026–2028</time></div>
       <div class="entry-head education-entry"><div><h3>University of Virginia</h3><p>B.A. in Computer Science · major GPA 3.81/4.00</p><p>Coursework: Machine Learning, Natural Language Processing, Artificial Intelligence, Data Structures &amp; Algorithms, Cybersecurity.</p></div><time>2021–2025</time></div>
     </div></section>
 
-    <section class="section" id="skills" aria-labelledby="skills-title"><div class="section-label"><h2 id="skills-title">Technical skills</h2></div><div class="section-body skills-list">
+    <section class="section" id="skills" aria-labelledby="skills-title"><div class="section-label"><p class="eyebrow"><span class="num">FILE 05</span> // skills <span class="zh" lang="zh-Hant">技能</span></p><h2 id="skills-title">Technical skills</h2></div><div class="section-body skills-list">
       <p><strong>Languages:</strong> Python, Go, C, C++, C#, Java, JavaScript, TypeScript, SQL, Bash</p>
       <p><strong>Systems &amp; backend:</strong> C++20, .NET, ASP.NET, REST APIs, SQL/NoSQL, MSSQL, SQLite, caching, data partitioning, Docker, Git, CMake</p>
       <p><strong>AI &amp; ML:</strong> PyTorch, Hugging Face, scikit-learn, RAG, embeddings, OpenAI Agents SDK, LangChain, MCP, tool calling, structured outputs, LLM evaluation</p>
       <p><strong>Web:</strong> React, Node.js, Flask, FastAPI, HTML/CSS</p>
       <p><strong>Languages spoken:</strong> Mandarin (native), English (fluent), Japanese (JLPT N2)</p>
     </div></section>
+    </div>
   </main>
   <a class="back-to-top" href="#top" aria-label="Back to top">↑ Top</a>
   <footer class="site-footer"><div class="page footer-inner"><span>Han (Hank) Lin</span><a href="mailto:hl2658@cornell.edu">hl2658@cornell.edu</a><a href="#top">Back to top ↑</a></div></footer>
