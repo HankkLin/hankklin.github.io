@@ -81,8 +81,8 @@ nav a:hover{color:var(--ink);background:var(--surface-raised)}
 .section-body{min-width:0}
 .section-intro{margin:0 0 var(--space-5);color:var(--ink-muted);max-width:var(--measure)}
 
-/* story index: the three featured stories */
-.story-index{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin:0 0 var(--space-7)}
+/* story index: the four featured stories */
+.story-index{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-4);margin:0 0 var(--space-7)}
 .story-index a{display:flex;flex-direction:column;gap:var(--space-2);min-height:var(--tap-target);padding:var(--space-4);background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font:800 16px/22px var(--font-heavy);transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease}
 .story-index a .num{font:500 12px/16px var(--font-mono);letter-spacing:.16em;color:var(--orange-text)}
 .story-index a .cta{margin-top:auto;font:800 13px/20px var(--font-heavy);letter-spacing:.08em;text-transform:uppercase;color:var(--green-text)}

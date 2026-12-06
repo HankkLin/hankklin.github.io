@@ -46,8 +46,8 @@
     <section class="section" id="projects" aria-labelledby="projects-title">
       <div class="section-label"><p class="eyebrow"><span class="num">FILE 01</span> // projects <span class="zh" lang="zh-Hant">作品</span></p><h2 id="projects-title">Project stories</h2><p>Questions, decisions, and working demos</p></div>
       <div class="section-body">
-        <p class="section-intro">Each demo shows a choice in the implementation. I go into detail on three projects, then share shorter notes from research and coursework.</p>
-        <div class="story-index" aria-label="Featured project stories"><a href="#climbstream"><span class="num">01 / SYSTEMS</span>Recovering an event stream<span class="cta">Read story ↓</span></a><a href="#token-optimizer"><span class="num">02 / DEVELOPER TOOLS</span>Measuring useful compression<span class="cta">Read story ↓</span></a><a href="#go-desktop"><span class="num">03 / DESKTOP APPS</span>Making a board game trustworthy<span class="cta">Read story ↓</span></a></div>
+        <p class="section-intro">Each demo shows a choice in the implementation. I go into detail on four projects, then share shorter notes from research and coursework.</p>
+        <div class="story-index" aria-label="Featured project stories"><a href="#climbstream"><span class="num">01 / SYSTEMS</span>Recovering an event stream<span class="cta">Read story ↓</span></a><a href="#token-optimizer"><span class="num">02 / DEVELOPER TOOLS</span>Measuring useful compression<span class="cta">Read story ↓</span></a><a href="#go-desktop"><span class="num">03 / DESKTOP APPS</span>Making a board game trustworthy<span class="cta">Read story ↓</span></a><a href="#living-blueprint"><span class="num">04 / SIMULATION &amp; COMMERCE</span>Testing daily life in a 3D home<span class="cta">Read story ↓</span></a></div>
 
         <article class="entry project featured-story" id="climbstream">
           <div class="entry-head"><div><p class="overline"><span class="num">01</span> / Systems</p><h3>ClimbStream</h3><p class="institution">C++20 · CMake · GoogleTest · 2026</p></div><a class="source-link" href="https://github.com/HankkLin/ClimbStream">Source &amp; setup ↗</a></div>
@@ -117,6 +117,18 @@ npm run measure:tokens</code></pre>
             <p>Then open the KataGo tab, set the executable and model paths, save the settings, and compare difficulty levels. You can check how the rules work before installing the stronger engine.</p>
           </div></details>
           <p class="story-boundary"><strong>Check in the demo:</strong> legal board changes, scoring at the end of a game, and SGF export. The fallback lets you play immediately; KataGo is the stronger opponent once its executable and model are configured.</p>
+        </article>
+
+        <article class="entry project featured-story" id="living-blueprint">
+          <div class="entry-head"><div><p class="overline"><span class="num">04</span> / Simulation &amp; commerce</p><h3>Living Blueprint</h3><p class="institution">JavaScript · Three.js · Gemini · Shopify MCP · Nov 2026</p></div><a class="source-link" href="https://github.com/HankkLin/your-room">Source &amp; setup ↗</a></div>
+          <p class="story-lead">Before buying furniture, let your household try living with it.</p>
+          <p>I co-developed a daily-life digital twin with Fu-Kai Kuo (Kevin) at the Gemini 4 NYC Hackathon. A 3D home becomes a place to test household routines: where people walk, which paths furniture blocks, and where a gathering creates crowding. I implemented resident routing and pathfinding, plus the Shopify integration for furniture discovery and merchant checkout.</p>
+          <h4>Test the layout through daily routines</h4>
+          <p>The project connects a floor plan, household schedules, and furniture placement. Simulated residents move through the home so users can inspect route failures and movement conflicts. Wheelchair-use and group-gathering scenarios help explore how different needs change the layout.</p>
+          <h4>Propose a change, then measure it again</h4>
+          <p>Gemini proposes a scene change for review. Application code checks placement and locked objects before applying it, then the simulator reruns the same household activities to compare the layouts. My Shopify integration keeps merchant and variant references attached to selected products and refreshes price and availability before preparing a merchant checkout.</p>
+          <details class="story-details"><summary>Try the guided household demo</summary><div class="details-body"><p>Open the guided demo, load the sample floor plan, and follow the prompts to place furniture and run a household scenario. Inspect the findings, review the proposed redesign, and compare the replay. Try another scenario to see how a different routine changes the result.</p><p><a class="btn btn--secondary" href="https://hankklin.github.io/your-room/">Open Living Blueprint ↗</a></p></div></details>
+          <p class="story-boundary"><strong>Demo scope:</strong> the static guided tour uses bundled product and redesign examples with the browser simulation. Live Gemini requests and Shopify search and checkout require the local server. Simulated findings help explore a layout; they do not establish real-world accessibility or safety.</p>
         </article>
 
         <h3 class="more-stories-title">Research and smaller projects</h3>
