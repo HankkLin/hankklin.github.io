@@ -1,4 +1,4 @@
-/* Hank Lin — Signal — generated from design/tokens.json by design/build-tokens.mjs. Do not edit by hand. */
+/* Hank Lin — Signal (Hallmark) — generated from design/tokens.json by design/build-tokens.mjs. Do not edit by hand. */
 :root {
   color-scheme: dark;
   /* color: night (default) */
@@ -27,7 +27,7 @@
   --font-display: "Noto Serif", "Noto Serif TC", Georgia, serif;
   --font-heavy: Archivo, "Noto Sans TC", system-ui, sans-serif;
   --font-sans: "IBM Plex Sans", "Noto Sans TC", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", "Noto Sans TC", ui-monospace, monospace;
+  --font-code: ui-monospace, "SFMono-Regular", Consolas, monospace;
   /* spacing */
   --space-1: 4px;
   --space-2: 8px;
@@ -45,7 +45,6 @@
   /* shadow */
   --shadow-0: none;
   --shadow-offset: 6px 6px 0 0 #7a3cf0;
-  --glow-green: 0 0 0 1px #9dff2e, 0 0 24px rgba(157,255,46,0.45);
   /* size */
   --measure: 68ch;
   --container: 1200px;

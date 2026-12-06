@@ -1,10 +1,12 @@
-# Signal — design rules for this site
+# Signal (Hallmark) — design rules for this site
 
-This site uses **Signal**, Hank Lin's design system. The source of truth is the
-**"Hank Lin" Design System artifact** on Hank's Claude account:
-<https://claude.ai/artifact/BspjTEusD4rMEvYXCNJ5Ba>
-(its README is the full brand book; its StyleTile card shows everything together).
-The companion style tile is <https://claude.ai/artifact/RDyRbxQKtTYJ7o4qEQagm1>.
+On this branch the site uses **Signal (Hallmark)**: a copy of Hank Lin's Signal design
+system restyled with the Hallmark design skill (v2.0.0, depth *restyle*, brand kept).
+The source of truth is the **"Hank Lin — Signal (Hallmark)" Design System artifact**:
+<https://claude.ai/artifact/BXfVrvRtDDrf24aWzdCEbz>
+(its README lists exactly what Hallmark changed; its StyleTile card shows everything together).
+The original Signal system (<https://claude.ai/artifact/BspjTEusD4rMEvYXCNJ5Ba>) is unchanged
+and is still what `main` uses.
 
 If this file and the artifact disagree, the artifact wins. Update this file to match.
 
@@ -37,26 +39,33 @@ Write styles once with role tokens and both themes work. In particular:
 - `void` is the ground; panels sit on `surface`; hover fills use `surface-raised`.
 - `purple` = identity, big slabs only (nav top edge, headshot block, demo top edge, filled tags, hover offset block). Text in purple uses `purple-text`.
 - `green` = **clickable, and nothing else is green**: links, buttons, `<summary>`, focus ring.
-- `orange` = "look here", in small doses: file numbers, caution stripe, reticle corners, scope labels. Never a button.
+- `orange` = "look here", in small doses: caution stripe, reticle corners, scope labels, flow arrows. Never a button.
 - `red` (`danger`) = errors only, with an icon and a sentence.
 - Never `ink` on `green` or `orange` — use `on-green` / `void`.
 
 **Type**
 - Display / h1 / h2: Noto Serif Black/ExtraBold at width 62.5 (`font-stretch:62.5%` + `"wdth" 62.5`). Display and h1 uppercase. One display per page (the name in the hero).
-- Interface (h3, buttons, nav, summaries): Archivo ExtraBold, uppercase, tracked.
+- Interface (h3, h4, buttons): Archivo ExtraBold. Buttons uppercase, tracked 0.04em at most; headings sentence case.
 - Reading (lead, body): IBM Plex Sans, sentence case, ≤68ch.
-- HUD (eyebrows, dates, tags, readouts): IBM Plex Mono.
-- Section labels read like system files: `FILE 03 // FUNDAMENTALS 基礎` — number `orange`, label `purple-text`, Chinese twin `ink-muted`.
+- Labels (nav links, tags, badges, summaries, dates, meta, readouts): IBM Plex Sans, sentence case, never tracked or uppercase. Figures use `tabular-nums`.
+- Code only: `--font-code` (the visitor's system monospace). Three web fonts, no IBM Plex Mono.
+- Section heads are the `h2` itself; its Chinese twin sits under it as `.zh` in `ink-muted`. No `FILE 0X //` labels and no label above a heading.
+- Meta is a `<ul class="meta">` of separate items, never a `·`-joined string. Date ranges read "May to Dec 2025".
+- No arrows glued to link or button text (`Explore the projects`, not `Explore the projects →`).
 - No emoji, no exclamation marks. Headlines loud, paragraphs calm.
 
 **Shape**
 - Square corners everywhere (`radius-0`). The 45° chamfer (`radius-cut`) only on decorative, non-focusable blocks (headshot, card media, title cards).
-- No soft shadows. Hover elevation = `shadow-offset` (hard purple block). Primary button hover = `glow-green`.
+- No soft shadows and no glows. Hover elevation = `shadow-offset` (hard purple block). Primary button hover = `green-hover` fill.
 
 **Layout & accessibility**
-- 4px spacing scale (`space-1`…`space-9`), max width `container` (1200px).
+- 4px spacing scale (`space-1`…`space-9`), max width `container` (1200px). No raw pixel spacing.
+- `overflow-x: clip` on `html` and `body`; grid tracks use `minmax(0, 1fr)`; big heads use `text-wrap: balance`.
 - At most one primary (green-fill) button per view. Everything clickable ≥48px tall (`tap-target`).
-- Focus: 3px solid `green`, offset 3px. Respect `prefers-reduced-motion`.
+- Focus: 3px solid `green`, offset 3px, appearing instantly (never transitioned). Respect `prefers-reduced-motion`.
+- `styles.css` starts with the Hallmark stamp. Check changes with
+  `node ~/.claude/skills/hallmark/scripts/sloplint.mjs <copy of the site> --genre modern-minimal`
+  on a copy outside the repo (it writes a `.hallmark/` folder); keep it at 0 FAIL.
 - Caution stripe at the very top, and at most once more as a section break.
 
 ## Component → class map
@@ -67,6 +76,8 @@ Write styles once with role tokens and both themes work. In particular:
 | NavBar | `.site-header` / `.site-name` / `nav` |
 | ProjectCard | `.story-index a` (offset-block hover) |
 | Tag / badge | `.demo-badge` (filled purple tag) |
+| Meta list | `.meta` (stack, year, place), `.hero-meta` |
+| Section head | `.section-label h2` + `.zh` |
 | Motifs | `.stripe`, `.grid-bg`, `.architecture-flow` grid, `.interactive-demo` reticle corners |
 
 ## When the site gets a backend
